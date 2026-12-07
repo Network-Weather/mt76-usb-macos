@@ -30,7 +30,7 @@ bash setup.sh                                  # idempotent: .venv + pyusb, fetc
 
 `check.sh` = ruff format/lint, `check_docs.py`, `bash -n setup.sh` (+ shellcheck if
 installed), pytest, `python -m build --no-isolation`, `pip check`. CI runs the same minus shellcheck on
-`macos-14`/`macos-26` with Python 3.10 and 3.14.
+`macos-15`/`macos-26` with Python 3.10 and 3.14.
 
 Hardware runs (attached adapter required; firmware dir overridable with `MT76_FW_DIR`; with two
 adapters attached, pick one with `MT76_USB_ID=vvvv:pppp`):
