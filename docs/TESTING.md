@@ -82,7 +82,7 @@ downloaded exactly the two pinned firmware files, and verified both SHA-256 hash
 pcap, and hardware-smoke help paths then loaded successfully, while the injection example
 refused to run without its explicit transmit acknowledgement flag.
 
-CI runs only on Apple Silicon macOS (`macos-14` and `macos-26`, Python 3.10 and 3.14).
+CI runs only on Apple Silicon macOS (`macos-15` and `macos-26`, Python 3.10 and 3.14).
 CI has no USB adapter and does not prove firmware boot or RF behavior.
 
 For a redacted attached-device result, run:
