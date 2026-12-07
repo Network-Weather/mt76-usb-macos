@@ -151,6 +151,31 @@ directly and the cross-check recorded, as in
 dispatch-table entries were each confirmed independently before use. Do not use its
 Xtensa extension as the MT7961 disassembly baseline. No extension code is incorporated.
 
+## Open-source firmware for an older MediaTek USB chip
+
+[`matu6968/open-mt7601u-fw`](https://github.com/matu6968/open-mt7601u-fw/tree/664b4c9a26c2c7554535b65862a46e3934c89f2f)
+(read 2026-12-07 at `664b4c9a`; GPL-2.0 with a stated exception for programs that use the
+firmware's command interfaces and for redistributing unmodified binaries built from its published
+source) is RAM firmware for the MT7601U, a 2.4 GHz 802.11n USB chip, built from C and assembly
+source instead of being shipped as a vendor binary. It targets station operation under Linux's
+in-tree `mt7601u` driver and carries companion Linux patches for AP mode, wake on WLAN, and an
+LED. Its `NOTICES.txt` says vendor firmware was used as a behavior reference and that the build
+uses no proprietary images or vendor object code; its `QUALIFICATION.md` says the full hardware
+release gate is still pending. Those are that project's own statements and were not checked here.
+
+It is a different chip, a different Linux driver (`mt7601u`, not mt76), and a different firmware
+generation from the MT7921 and MT7925, so nothing in it describes the MCU interface this project
+drives. It is listed because its README says the image is built for the Andes NDS32 N9
+instruction set, with little-endian runtime data and mixed 16/32-bit encoding, using an
+`nds32be-elf` GCC and binutils bootstrapped from source. That is the instruction-set family
+[docs/NDS32_RECON.md](docs/NDS32_RECON.md) found in the MT7961 RAM image. So it is readable
+source for firmware on a MediaTek Wi-Fi chip's NDS32 MCU, plus a source-built NDS32 toolchain.
+Whether either helps in reading the MT7961 or MT7925 images is an untested lead, not a result.
+
+**Read-only reference, like wifit3.** It was not built or run here, the MT7601U is not a
+supported device in this project, and nothing from it is incorporated. Its GPL-2.0 source must
+not be copied into this BSD-licensed repository.
+
 ## Selected downstream and backport projects
 
 These projects redistribute, package, backport, or document Linux mt76. They are useful for
